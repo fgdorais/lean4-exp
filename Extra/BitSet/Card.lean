@@ -105,7 +105,9 @@ theorem card_union_eq_card_add_card_iff_disjoint {x y : BitSet w} :
   · intro h
     exact card_eq_zero_iff.mp (by lia [card_union_add_card_inter x y])
   · intro hd
-    lia [card_union_add_card_inter x y, card_empty (w := w)]
+    have := card_union_add_card_inter x y
+    rw [hd, card_empty] at this
+    lia
 
 theorem card_inter (x y : BitSet w) :
   (x ∩ y).card = x.card + y.card - (x ∪ y).card := by
