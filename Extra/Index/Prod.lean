@@ -44,13 +44,10 @@ theorem unprod_eq_iff_eq_prod (i : Index (List.product xs ys)) (j : Index xs × 
 
 @[expose]
 def prodEquiv (xs ys : List α) : Equiv (Index xs × Index ys) (Index (List.product xs ys)) where
-  fwd := prod
-  rev := unprod
-  fwd_eq_iff_rev_eq := by
-    intros
-    constructor
-    · intro | rfl => exact unprod_prod ..
-    · intro | rfl => exact prod_unprod ..
+  toFun := prod
+  invFun := unprod
+  left_inv _ := unprod_prod ..
+  right_inv _ := prod_unprod ..
 
 theorem val_prod (i : Index xs × Index ys) : (prod i).val = (i.fst.val, i.snd.val) := by
   -- `List.product` is semireducible, so it must be unfolded explicitly: the goal

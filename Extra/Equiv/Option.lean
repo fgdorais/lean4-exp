@@ -9,18 +9,15 @@ public import Extra.Equiv.Basic
 @[expose] public section
 
 protected def Option.equiv {α β} (e : Equiv α β) : Equiv (Option α) (Option β) where
-  fwd
-  | some x => some (e.fwd x)
+  toFun
+  | some x => some (e.toFun x)
   | none => none
-  rev
-  | some x => some (e.rev x)
+  invFun
+  | some x => some (e.invFun x)
   | none => none
-  fwd_eq_iff_rev_eq := by
-    intro
-    | some _, some _ =>
-      constructor
-      · intro | rfl => simp only [e.rev_fwd]
-      · intro | rfl => simp only [e.fwd_rev]
-    | some _, none => constructor <;> (intro h; cases h)
-    | none, some _ => constructor <;> (intro h; cases h)
-    | none, none => constructor <;> intro | rfl => rfl
+  left_inv
+  | some _ => by simp only [e.invFun_toFun]
+  | none => rfl
+  right_inv
+  | some _ => by simp only [e.toFun_invFun]
+  | none => rfl

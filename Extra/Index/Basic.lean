@@ -232,12 +232,10 @@ theorem toFin_ofFin {xs : List α} (i : Fin xs.length) : (Index.ofFin i).toFin =
   apply toNat_ofFin
 
 def equivFin : Equiv (Index xs) (Fin xs.length) where
-  fwd := Index.toFin
-  rev := Index.ofFin
-  fwd_eq_iff_rev_eq := by
-    intros; constructor
-    · intro | rfl => exact ofFin_toFin ..
-    · intro | rfl => exact toFin_ofFin ..
+  toFun := Index.toFin
+  invFun := Index.ofFin
+  left_inv _ := ofFin_toFin ..
+  right_inv _ := toFin_ofFin ..
 
 theorem val_ofFin_eq_get (xs : List α) (i : Fin xs.length) : (Index.ofFin i).val = xs.get i := by
   induction xs with
