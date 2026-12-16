@@ -102,13 +102,10 @@ theorem unappend_eq_iff_eq_append (i : Index (xs ++ ys)) (j : Sum (Index xs) (In
 
 @[expose]
 def appendEquiv (xs ys : List α) : Equiv (Sum (Index xs) (Index ys)) (Index (xs ++ ys)) where
-  fwd := append
-  rev := unappend
-  fwd_eq_iff_rev_eq := by
-    intros
-    constructor
-    · intro | rfl => exact unappend_append ..
-    · intro | rfl => exact append_unappend ..
+  toFun := append
+  invFun := unappend
+  left_inv _ := unappend_append ..
+  right_inv _ := append_unappend ..
 
 theorem val_append_inl (i : Index xs) : (append_inl (ys:=ys) i).val = i.val := by
   induction i with

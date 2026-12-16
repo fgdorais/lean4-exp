@@ -88,13 +88,10 @@ theorem unpi_eq_iff_eq_pi (k : Index (xs.pi f)) (h : (i : Index xs) → Index (f
 
 @[expose]
 def piEquiv (xs : List α) (f : (x : α) → List (β x)) : Equiv ((i : Index xs) → Index (f i.val)) (Index (xs.pi f)) where
-  fwd := pi
-  rev := unpi
-  fwd_eq_iff_rev_eq := by
-    intros
-    constructor
-    · intro | rfl => exact unpi_pi ..
-    · intro | rfl => exact pi_unpi ..
+  toFun := pi
+  invFun := unpi
+  left_inv _ := unpi_pi ..
+  right_inv _ := pi_unpi ..
 
 theorem val_pi {xs : List α} (y : (i : Index xs) → Index (f i.val)) :
     (pi y).val = fun i => (y i).val := by

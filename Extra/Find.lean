@@ -82,8 +82,8 @@ protected abbrev all [Find α] (p : α → Bool) := (Find.find? (!p ·)).isNone
 
 @[implicit_reducible] protected def ofEquiv {α β} [Find α] (e : Equiv α β) : Find β where
   find? p :=
-    match find? fun x => p (e.fwd x) with
-    | some x => some (e.fwd x)
+    match find? fun x => p (e.toFun x) with
+    | some x => some (e.toFun x)
     | none => none
   find?_eq_some := by
     intro p x h
@@ -97,7 +97,7 @@ protected abbrev all [Find α] (p : α → Bool) := (Find.find? (!p ·)).isNone
     split at h
     · contradiction
     · next h' =>
-      rw [←e.fwd_rev x]
+      rw [←e.toFun_invFun x]
       apply find?_eq_none h'
 
 instance [Find α] : Find (Option α) where
@@ -248,7 +248,7 @@ instance (α) (β : α → Type _) [Find α] [(x : α) → Find (β x)] : Find (
           contradiction
 
 instance (α β) [Find α] [Find β] : Find (α × β) :=
-  Find.ofEquiv (Sigma.equivProd α β).inv
+  Find.ofEquiv (Sigma.equivProd α β).symm
 
 instance (α) (r : α → α → Prop) [Find α] : Find (Quot r) where
   find? p :=

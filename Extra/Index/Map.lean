@@ -87,13 +87,10 @@ theorem unmap_eq_iff_eq_map (f : α → β) {xs : List α} (i : Index (xs.map f)
 
 @[expose]
 def mapEquiv (f : α → β) (xs : List α) : Equiv (Index xs) (Index (xs.map f)) where
-  fwd := map f
-  rev := unmap f
-  fwd_eq_iff_rev_eq := by
-    intros
-    constructor
-    · intro | rfl => exact unmap_map ..
-    · intro | rfl => exact map_unmap ..
+  toFun := map f
+  invFun := unmap f
+  left_inv _ := unmap_map ..
+  right_inv _ := map_unmap ..
 
 theorem val_map (f : α → β) {xs : List α} (i : Index xs) : (i.map f).val = f i.val := by
   induction i with

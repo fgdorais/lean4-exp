@@ -62,13 +62,10 @@ theorem unFlatMap_eq_iff_eq_flatMap (f : α → List β) (i : Index (xs.flatMap 
 @[expose]
 def flatMapEquiv (f : α → List β) (xs : List α) :
     Equiv ((i : Index xs) × Index (f i.val)) (Index (xs.flatMap f)) where
-  fwd := flatMap f
-  rev := unFlatMap f
-  fwd_eq_iff_rev_eq := by
-    intros
-    constructor
-    · intro | rfl => exact unFlatMap_flatMap ..
-    · intro | rfl => exact flatMap_unFlatMap ..
+  toFun := flatMap f
+  invFun := unFlatMap f
+  left_inv _ := unFlatMap_flatMap ..
+  right_inv _ := flatMap_unFlatMap ..
 
 private theorem val_flatMap_eq (f : α → List β) (k : (i : Index xs) × Index (f i.val)) :
     (flatMap f k).val = (flatten ⟨map f k.1, val_map f k.1 ▸ k.2⟩).val := rfl

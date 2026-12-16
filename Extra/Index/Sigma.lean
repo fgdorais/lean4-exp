@@ -60,13 +60,10 @@ theorem unsigma_eq_iff_eq_sigma {β : α → Type _} {f : (x : α) → List (β 
 
 @[expose]
 def sigmaEquiv {β : α → Type _} (f : (x : α) → List (β x)) (xs : List α) : Equiv ((i : Index xs) × (Index (f i.val))) (Index (xs.sigma f)) where
-  fwd := sigma
-  rev := unsigma
-  fwd_eq_iff_rev_eq := by
-    intros
-    constructor
-    · intro | rfl => exact unsigma_sigma ..
-    · intro | rfl => exact sigma_unsigma ..
+  toFun := sigma
+  invFun := unsigma
+  left_inv _ := unsigma_sigma ..
+  right_inv _ := sigma_unsigma ..
 
 theorem val_sigma {β : α → Type _} {f : (x : α) → List (β x)} (i : (i : Index xs) × Index (f i.val)) : (sigma i).val = ⟨i.fst.val, i.snd.val⟩ := by
   induction xs with

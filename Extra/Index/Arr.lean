@@ -43,13 +43,10 @@ theorem unarr_eq_iff_eq_arr (k : Index (List.arr xs ys)) (h : Index xs → Index
 
 @[expose]
 def arrEquiv (xs : List α) (ys : List β) : Equiv (Index xs → Index ys) (Index (List.arr xs ys)) where
-  fwd := arr
-  rev := unarr
-  fwd_eq_iff_rev_eq := by
-    intros
-    constructor
-    · intro | rfl => exact unarr_arr ..
-    · intro | rfl => exact arr_unarr ..
+  toFun := arr
+  invFun := unarr
+  left_inv _ := unarr_arr ..
+  right_inv _ := arr_unarr ..
 
 theorem val_arr (h : Index xs → Index ys) : (arr h).val = fun i => (h i).val := by
   rw [arr, val_pi]

@@ -25,9 +25,9 @@ instance (a : α → Prop) [ComplementedPred a] [Omniscient α] : Complemented (
 /-- Transfer weak omniscience to equivalent type -/
 theorem Omniscient.ofEquiv {α β} (e : Equiv α β) [Omniscient α] : Omniscient β where
   elim a _ := by
-    by_cases ∃ x, a (e.fwd x) using Complemented with
-    | .isTrue ⟨x, _⟩ => left; exists e.fwd x
-    | .isFalse h => right; intro ⟨y, _⟩; apply h; exists e.rev y; rwa [e.fwd_rev]
+    by_cases ∃ x, a (e.toFun x) using Complemented with
+    | .isTrue ⟨x, _⟩ => left; exists e.toFun x
+    | .isFalse h => right; intro ⟨y, _⟩; apply h; exists e.invFun y; rwa [e.toFun_invFun]
 
 instance : Omniscient Empty where
   elim _ _ := by right; intro ⟨_,_⟩; contradiction
@@ -118,9 +118,9 @@ instance (a : α → Prop) [ComplementedPred a] [WeaklyOmniscient α] : WeaklyCo
 /-- Transfer weak omniscience to equivalent type -/
 theorem WeaklyOmniscient.ofEquiv {α β} (e : Equiv α β) [WeaklyOmniscient α] : WeaklyOmniscient β where
   elim a _ := by
-    by_cases ∀ x, a (e.fwd x) using Complemented with
-    | .isTrue h => left; intro y; rw [←e.fwd_rev y]; exact h ..
-    | .isFalse h => right; intro hb; absurd h; intro x; rw [←e.rev_fwd x]; exact hb ..
+    by_cases ∀ x, a (e.toFun x) using Complemented with
+    | .isTrue h => left; intro y; rw [←e.toFun_invFun y]; exact h ..
+    | .isFalse h => right; intro hb; absurd h; intro x; rw [←e.invFun_toFun x]; exact hb ..
 
 /-- Omniscient types are weakly omniscient -/
 instance (α) [Omniscient α] : WeaklyOmniscient α where
@@ -171,15 +171,15 @@ instance (a : α → Prop) [Markovian α] [ComplementedPred a] : Stable (∃ x, 
 /-- Transfer Markov property to equivalent type -/
 theorem Markovian.ofEquiv {α β} (e : Equiv α β) [Markovian α] : Markovian β where
   elim a _ h := by
-    have : ¬¬∃ x, a (e.fwd x) := by
+    have : ¬¬∃ x, a (e.toFun x) := by
       intro hx
       apply h
       intro ⟨y, hy⟩
       apply hx
-      exists (e.rev y)
-      rwa [e.fwd_rev]
+      exists (e.invFun y)
+      rwa [e.toFun_invFun]
     match Markovian.elim _ this with
-    | ⟨x, _⟩ => exists e.fwd x
+    | ⟨x, _⟩ => exists e.toFun x
 
 theorem not_forall {a : α → Prop} [Markovian α] [ComplementedPred a] : ¬(∀ x, a x) ↔ (∃ x, ¬a x) := by
   constructor

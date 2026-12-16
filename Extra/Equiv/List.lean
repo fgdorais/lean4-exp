@@ -9,9 +9,7 @@ public import Extra.Equiv.Basic
 @[expose] public section
 
 protected def List.equiv (e : Equiv α β) : Equiv (List α) (List β) where
-  fwd := List.map e.fwd
-  rev := List.map e.rev
-  fwd_eq_iff_rev_eq := by
-    intros; constructor
-    · intro | rfl => rw [map_map, e.comp_rev_fwd, map_id]
-    · intro | rfl => rw [map_map, e.comp_fwd_rev, map_id]
+  toFun := List.map e.toFun
+  invFun := List.map e.invFun
+  left_inv _ := by rw [map_map, e.invFun_comp_toFun, map_id]
+  right_inv _ := by rw [map_map, e.toFun_comp_invFun, map_id]

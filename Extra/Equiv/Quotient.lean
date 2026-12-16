@@ -22,27 +22,21 @@ instance (f : α → β) (s : Setoid β) [DecidableRel s.r] : DecidableRel (s.ma
 namespace Quotient
 
 def equiv {α₁ α₂} {s₁ : Setoid α₁} {s₂ : Setoid α₂} (e : Equiv α₁ α₂)
-    (H : ∀ x y : α₁, x ≈ y ↔ e.fwd x ≈ e.fwd y) : Equiv (Quotient s₁) (Quotient s₂) where
-  fwd x := Quotient.liftOn x (fun x => Quotient.mk s₂ (e.fwd x)) $ by
+    (H : ∀ x y : α₁, x ≈ y ↔ e.toFun x ≈ e.toFun y) : Equiv (Quotient s₁) (Quotient s₂) where
+  toFun x := Quotient.liftOn x (fun x => Quotient.mk s₂ (e.toFun x)) $ by
     intro _ _ h
     apply Quotient.sound
     rw [←H]
     exact h
-  rev y := Quotient.liftOn y (fun y => Quotient.mk s₁ (e.rev y)) $ by
+  invFun y := Quotient.liftOn y (fun y => Quotient.mk s₁ (e.invFun y)) $ by
     intro _ _ h
     apply Quotient.sound
     rw [H]
-    rw [e.fwd_rev, e.fwd_rev]
+    rw [e.toFun_invFun, e.toFun_invFun]
     exact h
-  fwd_eq_iff_rev_eq {x y} := by
-    induction x, y using Quotient.inductionOn₂ with
-    | _ x y =>
-      constructor
-      · intro h
-        apply Quotient.sound
-        rw [H, e.fwd_rev]
-        exact Setoid.symm (Quotient.exact h)
-      · intro h
-        apply Quotient.sound
-        rw [←e.fwd_rev y, ←H]
-        exact Setoid.symm (Quotient.exact h)
+  left_inv x := by
+    induction x using Quotient.inductionOn with
+    | _ x => apply Quotient.sound; rw [H, e.toFun_invFun]; exact Setoid.refl _
+  right_inv y := by
+    induction y using Quotient.inductionOn with
+    | _ y => apply Quotient.sound; rw [e.toFun_invFun]; exact Setoid.refl _
