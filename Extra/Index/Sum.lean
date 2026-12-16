@@ -48,13 +48,10 @@ theorem unsum_eq_iff_eq_sum (k : Index (List.coprod xs ys)) (i : Sum (Index xs) 
 
 @[expose]
 def sumEquiv (xs : List α) (ys : List β) : Equiv (Sum (Index xs) (Index ys)) (Index (List.coprod xs ys)) where
-  fwd := sum
-  rev := unsum
-  fwd_eq_iff_rev_eq := by
-    intros
-    constructor
-    · intro | rfl => exact unsum_sum ..
-    · intro | rfl => exact sum_unsum ..
+  toFun := sum
+  invFun := unsum
+  left_inv _ := unsum_sum ..
+  right_inv _ := sum_unsum ..
 
 theorem val_sum {xs : List α} {ys : List β} (i : Sum (Index xs) (Index ys)) : (match i with | .inl i => .inl i.val | .inr j => .inr j.val) = (sum i).val := by
   match i with

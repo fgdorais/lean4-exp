@@ -46,13 +46,10 @@ theorem unoption_eq_iff_eq_option (k : Index (List.option xs)) (i : Option (Inde
 
 @[expose]
 def optionEquiv (xs : List α) : Equiv (Option (Index xs)) (Index (List.option xs)) where
-  fwd := option
-  rev := unoption
-  fwd_eq_iff_rev_eq := by
-    intros
-    constructor
-    · intro | rfl => exact unoption_option ..
-    · intro | rfl => exact option_unoption ..
+  toFun := option
+  invFun := unoption
+  left_inv _ := unoption_option ..
+  right_inv _ := option_unoption ..
 
 theorem val_option {xs : List α} (i : Option (Index xs)) : (match i with | none => none | some i => some i.val) = (option i).val := by
   match i with

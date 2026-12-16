@@ -67,10 +67,7 @@ theorem val_eq_iff_eq_iota {xs : List α} (k : Index xs.indexIota) (i : Index xs
 
 @[expose]
 def iotaEquiv (xs : List α) : Equiv (Index xs) (Index xs.indexIota) where
-  fwd := iota
-  rev := val
-  fwd_eq_iff_rev_eq := by
-    intros
-    constructor
-    · intro | rfl => exact val_iota ..
-    · intro | rfl => exact iota_val ..
+  toFun := iota
+  invFun := val
+  left_inv _ := val_iota ..
+  right_inv _ := iota_val ..

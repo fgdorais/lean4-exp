@@ -56,13 +56,10 @@ theorem unflatten_eq_iff_eq_flatten {k : Index xss.flatten} {i : (i : Index xss)
 @[expose]
 def flattenEquiv (xss : List (List α)) :
     Equiv ((i : Index xss) × Index i.val) (Index xss.flatten) where
-  fwd := flatten
-  rev := unflatten
-  fwd_eq_iff_rev_eq := by
-    intros
-    constructor
-    · intro | rfl => exact unflatten_flatten ..
-    · intro | rfl => exact flatten_unflatten ..
+  toFun := flatten
+  invFun := unflatten
+  left_inv _ := unflatten_flatten ..
+  right_inv _ := flatten_unflatten ..
 
 --set_option trace.Meta.isDefEq true in
 theorem val_flatten (i : (i : Index xss) × Index i.val) :
