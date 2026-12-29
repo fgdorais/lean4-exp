@@ -60,7 +60,7 @@ end UnitalCommRig
 
 class CancelUnitalRig : Prop extends CancelRig (no_index s.toRigSig), UnitalSemiring (no_index s.toUnitalSemiringSig)
 
-protected abbrev CancelUnitalRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero] [OpRightCancel s.add] [OpAssoc s.mul] [OpLeftDistrib s.mul s.add] [OpRightDistrib s.mul s.add] [OpLeftId s.mul s.one] [OpRightId s.mul s.one] [OpLeftNil s.mul s.zero] [OpRightNil s.mul s.zero] : CancelUnitalRig s where
+protected abbrev CancelUnitalRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero] [OpRightCancel s.add] [OpAssoc s.mul] [OpLeftDistrib s.mul s.add] [OpRightDistrib s.mul s.add] [OpLeftId s.mul s.one] [OpRightId s.mul s.one] : CancelUnitalRig s where
   add_assoc := op_assoc _
   add_comm := op_comm _
   add_right_id := op_right_id _
@@ -80,7 +80,7 @@ end CancelUnitalRig
 
 class CancelUnitalCommRig : Prop extends CancelCommRig (no_index s.toRigSig), UnitalCommSemiring (no_index s.toUnitalSemiringSig)
 
-protected abbrev CancelUnitalCommRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero] [OpRightCancel s.add] [OpAssoc s.mul] [OpComm s.mul] [OpRightDistrib s.mul s.add] [OpRightId s.mul s.one] [OpRightNil s.mul s.zero] : CancelUnitalCommRig s where
+protected abbrev CancelUnitalCommRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero] [OpRightCancel s.add] [OpAssoc s.mul] [OpComm s.mul] [OpRightDistrib s.mul s.add] [OpRightId s.mul s.one] : CancelUnitalCommRig s where
   add_assoc := op_assoc _
   add_comm := op_comm _
   add_right_id := op_right_id _
