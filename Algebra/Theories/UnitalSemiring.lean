@@ -67,3 +67,5 @@ instance toUnitalSemiring : UnitalSemiring s := UnitalSemiring.infer _
 instance toMulCommMonoid : CommMonoid (no_index s.toMulMonoidSig) := CommMonoid.infer _
 
 end UnitalCommSemiring
+
+end Algebra

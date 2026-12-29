@@ -79,3 +79,5 @@ instance toSemiring : Semiring s := Semiring.infer s
 instance toMulCommSemigroup : CommSemigroup (no_index s.toMulSemigroupSig) := CommSemigroup.infer _
 
 end CommSemiring
+
+end Algebra
