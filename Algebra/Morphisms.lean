@@ -45,7 +45,7 @@ class RingHom (s : RingSig α) (t : RingSig β) (h : α → β) extends RigHom (
   neg_hom (x) : h (s.neg x) = t.neg (h x)
 export RingHom (neg_hom)
 
-instance RingHom.toAddMonoidHom (s : RingSig α) (t : RingSig β) (h : α → β) [self : RingHom s t h] : GroupHom (no_index s.toAddGroupSig) (no_index t.toAddGroupSig) h where
+instance RingHom.toAddGroupHom (s : RingSig α) (t : RingSig β) (h : α → β) [self : RingHom s t h] : GroupHom (no_index s.toAddGroupSig) (no_index t.toAddGroupSig) h where
   inv_hom := neg_hom
 
 class UnitalSemiringHom (s : UnitalSemiringSig α) (t : UnitalSemiringSig β) (h : α → β) extends SemiringHom (no_index s.toSemiringSig) (no_index t.toSemiringSig) h where
