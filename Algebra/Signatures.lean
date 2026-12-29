@@ -89,6 +89,14 @@ unif_hint {α} (s : UnitalRigSig α) (t : UnitalSemiringSig α) where
 unif_hint {α} (s : UnitalRigSig α) (t : UnitalSemiringSig α) where
   t =?= s.toUnitalSemiringSig ⊢ t.one =?= s.one
 
+abbrev UnitalRigSig.toMulMonoidSig {α} (s : UnitalRigSig α) := s.toUnitalSemiringSig.toMulMonoidSig
+
+unif_hint {α} (s : UnitalRigSig α) (t : MonoidSig α) where
+  t =?= s.toMulMonoidSig ⊢ t.toSemigroupSig =?= s.toMulSemigroupSig
+
+unif_hint {α} (s : UnitalRigSig α) (t : MonoidSig α) where
+  t =?= s.toMulMonoidSig ⊢ t.id =?= s.one
+
 structure UnitalRingSig (α) extends RingSig α where
   one : α
 

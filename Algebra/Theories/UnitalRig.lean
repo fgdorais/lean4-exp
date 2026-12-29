@@ -54,6 +54,8 @@ protected abbrev UnitalCommRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s
 namespace UnitalCommRig
 variable {s} [self : UnitalCommRig s]
 
+instance toUnitalRig : UnitalRig s := UnitalRig.infer _
+
 end UnitalCommRig
 
 class CancelUnitalRig : Prop extends CancelRig (no_index s.toRigSig), UnitalSemiring (no_index s.toUnitalSemiringSig)
@@ -72,6 +74,8 @@ protected abbrev CancelUnitalRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId
 namespace CancelUnitalRig
 variable {s} [self : CancelUnitalRig s]
 
+instance toUnitalRig : UnitalRig s := UnitalRig.infer _
+
 end CancelUnitalRig
 
 class CancelUnitalCommRig : Prop extends CancelCommRig (no_index s.toRigSig), UnitalCommSemiring (no_index s.toUnitalSemiringSig)
@@ -88,6 +92,10 @@ protected abbrev CancelUnitalCommRig.infer [OpAssoc s.add] [OpComm s.add] [OpRig
 
 namespace CancelUnitalCommRig
 variable {s} [self : CancelUnitalCommRig s]
+
+instance toUnitalCommRig : UnitalCommRig s := UnitalCommRig.infer _
+
+instance toCancelUnitalRig : CancelUnitalRig s := CancelUnitalRig.infer _
 
 end CancelUnitalCommRig
 
