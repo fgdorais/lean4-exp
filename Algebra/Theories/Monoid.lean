@@ -87,4 +87,11 @@ protected abbrev CancelCommMonoid.infer [OpAssoc s.op] [OpComm s.op] [OpRightId 
   op_right_id := op_right_id _
   op_right_cancel := op_right_cancel _
 
+namespace CancelCommMonoid
+variable {s} [self : CancelCommMonoid s]
+
+instance toCancelMonoid : CancelMonoid s := CancelMonoid.infer _
+
+end CancelCommMonoid
+
 end Algebra
