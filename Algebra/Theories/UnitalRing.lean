@@ -68,3 +68,5 @@ instance toMulCommMonoid : CommMonoid (no_index s.toUnitalRigSig.toUnitalSemirin
 instance toUnitalRing : UnitalRing s := UnitalRing.infer _
 
 end UnitalCommRing
+
+end Algebra
