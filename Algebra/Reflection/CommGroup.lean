@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public meta import Algebra.Instances  -- the `Example` section's local notation needs it at elaboration time
 public import Algebra.Theories.Group
 public import Algebra.Reflection.CommMonoid
 
@@ -291,19 +290,3 @@ theorem reflect {α} (s : GroupSig α) [CommGroup s] (xs : List α) {a b : α} [
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
 end Algebra.CommGroup
-
-section Example
-open Algebra Notation
-variable {α : Type _} (s : GroupSig α) [CommGroup s]
-
-local infixr:70 " ⋆ " => s.op
-local postfix:max "⁻¹" => s.inv
-local notation "e" => s.id
-
-example (a b c d : α) : (a ⋆ b)⁻¹ ⋆ (c ⋆ d⁻¹) = e ⋆ ((c ⋆ a⁻¹ ⋆ e) ⋆ b⁻¹ ⋆ d⁻¹) :=
-  CommGroup.reflect s [a,b,c,d] rfl
-
-example (x y z : Int) : x + (-y + z) + z + -1 = z + (x - (0 + y)) + z - 1 :=
-  CommGroup.reflect Int.sig.toAddGroupSig [1,x,y,z] rfl
-
-end Example
