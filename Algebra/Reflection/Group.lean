@@ -470,11 +470,13 @@ protected theorem Reflect.eq (s : GroupSig α) (x xs) [inst : Reflect s x xs] : 
 namespace Reflect
 variable (s : GroupSig α) [Group s]
 
-@[simp] instance instLift (y x : α) {xs : List α} [Reflect s y xs] : Reflect s y (x :: xs) where
+class Var (x : α) (xs : List α) extends Reflect s x xs
+
+@[simp] instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] : Var s y (x :: xs) where
   expr := Expr.lift x (expr s y)
   eval_eq := by simp [eval_eq]
 
-@[simp] instance instVar (x : α) {xs : List α} : Reflect s x (x :: xs) where
+@[simp] instance instVarSelf (x : α) (xs : List α) : Var s x (x :: xs) where
   expr := Expr.var Index.head
   eval_eq := by simp
 
