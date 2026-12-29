@@ -20,3 +20,8 @@ name = "batteries"
 git = "https://github.com/leanprover/downstream-lean4"
 rev = "green"
 subDir = "batteries"
+
+[[require]]
+name = "batteries-algebraic-theories"
+git = "https://github.com/fgdorais/batteries-algebraic-theories"
+rev = "nightly-testing"
