@@ -1,6 +1,6 @@
 name = "lean4-exp"
 testDriver = "Test"
-defaultTargets = ["Extra", "Logic", "Algebra"]
+defaultTargets = ["Extra", "Logic"]
 
 [[lean_lib]]
 name = "Extra"
@@ -9,13 +9,15 @@ name = "Extra"
 name = "Logic"
 
 [[lean_lib]]
-name = "Algebra"
-
-[[lean_lib]]
 name = "Test"
 globs = ["Test.+"]
 
 [[require]]
 name = "batteries"
 git = "https://github.com/leanprover-community/batteries"
+rev = "main"
+
+[[require]]
+name = "batteries-algebraic-theories"
+git = "https://github.com/fgdorais/batteries-algebraic-theories"
 rev = "main"
